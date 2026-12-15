@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-extraction-evals"
+version = "1.0.0"
+description = "Live document extraction, scoring, and validation evaluation on real public PDFs"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["pypdf>=4.0"]
+
+[project.scripts]
+document-extraction-evals = "document_extraction_evals.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

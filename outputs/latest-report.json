@@ -1,0 +1,651 @@
+{
+  "retrieved_at_utc": "2026-12-15T15:42:51.084512+00:00",
+  "source": "arXiv API and arXiv PDFs, fetched live at run time",
+  "api_url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22floorplan%22+OR+all%3A%22document+understanding%22+OR+all%3A%22document+extraction%22%29+AND+%28cat%3Acs.CV+OR+cat%3Acs.CL%29&start=0&max_results=12&sortBy=submittedDate&sortOrder=descending",
+  "search_query": "(all:\"floorplan\" OR all:\"document understanding\" OR all:\"document extraction\") AND (cat:cs.CV OR cat:cs.CL)",
+  "summary": {
+    "documents_attempted": 12,
+    "documents_extracted": 12,
+    "documents_failed": 0,
+    "failures": [],
+    "total_pages": 229,
+    "total_pdf_bytes": 141240192,
+    "title_f1_mean": 0.9222,
+    "title_f1_median": 1.0,
+    "title_exact_rate": 0.8333,
+    "author_surname_recall_mean": 1.0,
+    "abstract_precision_mean": 0.9216,
+    "abstract_recall_mean": 0.9365,
+    "abstract_f1_mean": 0.9148,
+    "abstract_f1_median": 0.9799,
+    "stamp_match_rate": 1.0,
+    "validation": {
+      "pass": 10,
+      "review": 2,
+      "fail": 0
+    },
+    "issue_counts": {
+      "no following section on page one, abstract may be truncated at the page break or include caption text": 3,
+      "small-caps title initials merged with following fragments, title confidence low": 2,
+      "3 fragments outside the page box ignored, embedded figure coordinate space": 1,
+      "29 fragments outside the page box ignored, embedded figure coordinate space": 1,
+      "44 fragments outside the page box ignored, embedded figure coordinate space": 1
+    },
+    "lowest_abstract_f1": [
+      {
+        "arxiv_id": "2611.34420",
+        "abstract_f1": 0.5324,
+        "issues": [
+          "small-caps title initials merged with following fragments, title confidence low",
+          "no following section on page one, abstract may be truncated at the page break or include caption text"
+        ]
+      },
+      {
+        "arxiv_id": "2611.37351",
+        "abstract_f1": 0.76,
+        "issues": []
+      },
+      {
+        "arxiv_id": "2612.08174",
+        "abstract_f1": 0.8197,
+        "issues": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "arxiv_id": "2612.21446",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2612.21446v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.21446v1",
+      "published": "2026-12-14T04:04:02Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "source_title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
+      "source_authors": [
+        "Hiuyi Cheng",
+        "Xudong Xie",
+        "Teng Yihua",
+        "Nuo Xu",
+        "Jihao Wu",
+        "Dandan Tu",
+        "Lianwen Jin",
+        "Minghui Liao"
+      ],
+      "extracted_title": "Agentic-DocVQA: From Tool Use to Reliable and Evidence-Grounded DocVQA",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 183,
+      "section_headings_detected": 19,
+      "figure_captions_detected": 5,
+      "table_captions_detected": 11,
+      "reference_entries_detected": 44,
+      "page_count": 16,
+      "pdf_bytes": 33819555,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9948,
+        "abstract_recall": 0.965,
+        "abstract_f1": 0.9797,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    },
+    {
+      "arxiv_id": "2612.16161",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2612.16161v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.16161v1",
+      "published": "2026-12-10T05:45:21Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "source_title": "SCALE3D: An Indoor Real-world Scene Dataset and Benchmark Beyond Room-scale",
+      "source_authors": [
+        "Yiming Hao",
+        "Jiewen Xiao",
+        "Jinjian Zhao",
+        "Huanmin Huang",
+        "Yaozhao Gu",
+        "Yuancheng Zhou",
+        "Xiaoguang Han",
+        "Kun Zhou"
+      ],
+      "extracted_title": "SCALE3D: An Indoor Real-world Scene Dataset and Benchmark Beyond Room-scale",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 105,
+      "section_headings_detected": 12,
+      "figure_captions_detected": 7,
+      "table_captions_detected": 4,
+      "reference_entries_detected": 49,
+      "page_count": 18,
+      "pdf_bytes": 16409406,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9829,
+        "abstract_recall": 0.9274,
+        "abstract_f1": 0.9544,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": [
+        "3 fragments outside the page box ignored, embedded figure coordinate space"
+      ]
+    },
+    {
+      "arxiv_id": "2612.08174",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2612.08174v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.08174v1",
+      "published": "2026-12-04T08:43:45Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "source_title": "CoFE: Advancing Visual Document Understanding with Coarse-plus-Fine Encoding in Multimodal Large Language Models",
+      "source_authors": [
+        "Jiaxin Duan",
+        "Shuai Zhao",
+        "Dian Jiao",
+        "Jiabing Leng"
+      ],
+      "extracted_title": "CoFE: Advancing Visual Document Understanding with Coarse-plus-Fine Encoding in Multimodal Large Language Models",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 188,
+      "section_headings_detected": 1,
+      "figure_captions_detected": 18,
+      "table_captions_detected": 17,
+      "reference_entries_detected": 0,
+      "page_count": 22,
+      "pdf_bytes": 17102657,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9009,
+        "abstract_recall": 0.7519,
+        "abstract_f1": 0.8197,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    },
+    {
+      "arxiv_id": "2612.01873",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2612.01873v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.01873v1",
+      "published": "2026-12-01T14:14:54Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "source_title": "HouseBench: Would You Live in a Generated Floor Plan?",
+      "source_authors": [
+        "Yuxin Yang",
+        "Sizhong Qin",
+        "Wenjun Zhuang",
+        "Qing Cai",
+        "Wenjie Liao",
+        "Xinzheng Lu"
+      ],
+      "extracted_title": "HouseBench: Would You Live in a Generated Floor Plan?",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 214,
+      "section_headings_detected": 14,
+      "figure_captions_detected": 9,
+      "table_captions_detected": 3,
+      "reference_entries_detected": 89,
+      "page_count": 21,
+      "pdf_bytes": 4253726,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9649,
+        "abstract_recall": 0.9821,
+        "abstract_f1": 0.9735,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": [
+        "no following section on page one, abstract may be truncated at the page break or include caption text"
+      ]
+    },
+    {
+      "arxiv_id": "2611.40623",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.40623v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40623v1",
+      "published": "2026-11-30T07:50:53Z",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "source_title": "Explaining Length Extrapolation Across Attention Architectures",
+      "source_authors": [
+        "Xinying Hu",
+        "Xiang Hu",
+        "Xinyu Wei",
+        "Kewei Tu"
+      ],
+      "extracted_title": "Explaining Length Extrapolation Across Attention Architectures",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 204,
+      "section_headings_detected": 21,
+      "figure_captions_detected": 6,
+      "table_captions_detected": 10,
+      "reference_entries_detected": 0,
+      "page_count": 14,
+      "pdf_bytes": 794225,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9952,
+        "abstract_recall": 0.9904,
+        "abstract_f1": 0.9928,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    },
+    {
+      "arxiv_id": "2611.38814",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.38814v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.38814v1",
+      "published": "2026-11-28T13:23:06Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "source_title": "FloorSight: Constraint-Guided Generation of Floorplan Room Graphs",
+      "source_authors": [
+        "Harmanjot Singh",
+        "Konstantinos Divriotis",
+        "Michalis Vazirgiannis"
+      ],
+      "extracted_title": "FloorSight: Constraint-Guided Generation of Floorplan Room Graphs",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 292,
+      "section_headings_detected": 10,
+      "figure_captions_detected": 8,
+      "table_captions_detected": 16,
+      "reference_entries_detected": 60,
+      "page_count": 22,
+      "pdf_bytes": 618710,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 1.0,
+        "abstract_recall": 1.0,
+        "abstract_f1": 1.0,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    },
+    {
+      "arxiv_id": "2611.37700",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.37700v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.37700v1",
+      "published": "2026-11-27T16:22:29Z",
+      "primary_category": "cs.RO",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "source_title": "RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation",
+      "source_authors": [
+        "Haifeng Zhang",
+        "Yuchen Wang",
+        "Yuchen Bian",
+        "Ningze Qi",
+        "Shengze Xu",
+        "Qizhao Geng",
+        "Haoyang Luo",
+        "Hanbing Zhang",
+        "Qimai Yan",
+        "Zhexiong Wang",
+        "Zengxiang Huang",
+        "Rui Song",
+        "Jianjie Chen",
+        "Guangxin Yang",
+        "Junhan Sun",
+        "Qiaozhi Wang"
+      ],
+      "extracted_title": "RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 229,
+      "section_headings_detected": 25,
+      "figure_captions_detected": 5,
+      "table_captions_detected": 6,
+      "reference_entries_detected": 58,
+      "page_count": 34,
+      "pdf_bytes": 5967533,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.984,
+        "abstract_recall": 1.0,
+        "abstract_f1": 0.9919,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": [
+        "29 fragments outside the page box ignored, embedded figure coordinate space",
+        "no following section on page one, abstract may be truncated at the page break or include caption text"
+      ]
+    },
+    {
+      "arxiv_id": "2611.37351",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.37351v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.37351v1",
+      "published": "2026-11-27T12:24:09Z",
+      "primary_category": "cs.IR",
+      "categories": [
+        "cs.IR",
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "source_title": "Adaptable multimodal Key Information Extraction from Screenshots: Combining Vision and Language Information",
+      "source_authors": [
+        "Arjun Nepal",
+        "Tobias Bocklet"
+      ],
+      "extracted_title": "Adaptable multimodal Key Information Extraction from Screenshots: Combining Vision and Language Information",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 108,
+      "section_headings_detected": 7,
+      "figure_captions_detected": 0,
+      "table_captions_detected": 0,
+      "reference_entries_detected": 0,
+      "page_count": 15,
+      "pdf_bytes": 4301814,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.8906,
+        "abstract_recall": 0.6628,
+        "abstract_f1": 0.76,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    },
+    {
+      "arxiv_id": "2611.35610",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.35610v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.35610v1",
+      "published": "2026-11-26T06:20:54Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV"
+      ],
+      "source_title": "IndoorMem: Floorplan as Spatial Scaffold for Consistent Indoor Video Worlds",
+      "source_authors": [
+        "Jia Li",
+        "Yihang Chen",
+        "Han Yan",
+        "Xin Ma",
+        "Yanghua Jin",
+        "Jianfei Cai",
+        "Tien-Tsin Wong"
+      ],
+      "extracted_title": "IndoorMem: Floorplan as Spatial Scaffold for Consistent Indoor Video Worlds",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 204,
+      "section_headings_detected": 18,
+      "figure_captions_detected": 15,
+      "table_captions_detected": 3,
+      "reference_entries_detected": 58,
+      "page_count": 18,
+      "pdf_bytes": 28525994,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9953,
+        "abstract_recall": 0.9907,
+        "abstract_f1": 0.993,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": [
+        "44 fragments outside the page box ignored, embedded figure coordinate space"
+      ]
+    },
+    {
+      "arxiv_id": "2611.34420",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.34420v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.34420v1",
+      "published": "2026-11-25T14:11:06Z",
+      "primary_category": "cs.CV",
+      "categories": [
+        "cs.CV",
+        "cs.CL"
+      ],
+      "source_title": "DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding",
+      "source_authors": [
+        "Hoang-Nhat Nguyen",
+        "Chen Change Loy"
+      ],
+      "extracted_title": "DOC SEAM: B IDIRECTIONAL CROSS -P AGE ENCOD ING FOR MULTI -P AGE DOCUMENT UNDERSTANDING",
+      "title_confidence": "low",
+      "abstract_captured": true,
+      "abstract_words": 468,
+      "section_headings_detected": 13,
+      "figure_captions_detected": 15,
+      "table_captions_detected": 17,
+      "reference_entries_detected": 0,
+      "page_count": 28,
+      "pdf_bytes": 26030362,
+      "scores": {
+        "title_precision": 0.3333,
+        "title_recall": 0.5,
+        "title_f1": 0.4,
+        "title_exact": false,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.3635,
+        "abstract_recall": 0.9945,
+        "abstract_f1": 0.5324,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "review",
+      "validation_reasons": [
+        "title recall under 0.9 against source title",
+        "title extraction confidence is low"
+      ],
+      "issues": [
+        "small-caps title initials merged with following fragments, title confidence low",
+        "no following section on page one, abstract may be truncated at the page break or include caption text"
+      ]
+    },
+    {
+      "arxiv_id": "2611.34120",
+      "version": 1,
+      "abs_url": "http://arxiv.org/abs/2611.34120v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.34120v1",
+      "published": "2026-11-25T10:23:31Z",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "source_title": "From Data Room to Report: End-to-End AI Support for M&A Legal Due Diligence",
+      "source_authors": [
+        "Johannes R. H\u00fcbers",
+        "Daniel Uedelhoven",
+        "Manuela Bergau",
+        "Markus Beyer",
+        "Lars Weber",
+        "Tobias Riethm\u00fcller",
+        "Arkadiusz Rzepka",
+        "Tobias Schuh",
+        "Maximilian Gla\u00df",
+        "Omer Faruk Aydin",
+        "Jens Henneberg",
+        "Thiago Bell Felix de Oliveira",
+        "Lars Hillebrand",
+        "Rafet Sifa"
+      ],
+      "extracted_title": "FROM DATA ROOM TO REPORT : E ND TO -E ND AI S UPPORT FOR M&A L EGAL DUE DILIGENCE",
+      "title_confidence": "low",
+      "abstract_captured": true,
+      "abstract_words": 159,
+      "section_headings_detected": 16,
+      "figure_captions_detected": 4,
+      "table_captions_detected": 2,
+      "reference_entries_detected": 17,
+      "page_count": 8,
+      "pdf_bytes": 2548128,
+      "scores": {
+        "title_precision": 0.6,
+        "title_recall": 0.75,
+        "title_f1": 0.6667,
+        "title_exact": false,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 1.0,
+        "abstract_recall": 1.0,
+        "abstract_f1": 1.0,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "review",
+      "validation_reasons": [
+        "title recall under 0.9 against source title",
+        "title extraction confidence is low"
+      ],
+      "issues": [
+        "small-caps title initials merged with following fragments, title confidence low"
+      ]
+    },
+    {
+      "arxiv_id": "2611.32446",
+      "version": 3,
+      "abs_url": "http://arxiv.org/abs/2611.32446v3",
+      "pdf_url": "https://arxiv.org/pdf/2611.32446v3",
+      "published": "2026-11-24T11:43:26Z",
+      "primary_category": "cs.CL",
+      "categories": [
+        "cs.CL"
+      ],
+      "source_title": "When Ink Meets Pixel: Intent-Aware OCR with VLMs for Human-Corrected Financial Documents",
+      "source_authors": [
+        "Akshata A Bhat",
+        "Daman Deep Singh",
+        "Saiful Haq",
+        "Niyati Chhaya"
+      ],
+      "extracted_title": "When Ink Meets Pixel: Intent-Aware OCR with VLMs for Human-Corrected Financial Documents",
+      "title_confidence": "high",
+      "abstract_captured": true,
+      "abstract_words": 197,
+      "section_headings_detected": 11,
+      "figure_captions_detected": 3,
+      "table_captions_detected": 10,
+      "reference_entries_detected": 0,
+      "page_count": 13,
+      "pdf_bytes": 868082,
+      "scores": {
+        "title_precision": 1.0,
+        "title_recall": 1.0,
+        "title_f1": 1.0,
+        "title_exact": true,
+        "author_surname_recall": 1.0,
+        "abstract_precision": 0.9867,
+        "abstract_recall": 0.9738,
+        "abstract_f1": 0.9802,
+        "stamp_match": true,
+        "stamp_category_match": true
+      },
+      "validation_status": "pass",
+      "validation_reasons": [
+        "all validation rules passed"
+      ],
+      "issues": []
+    }
+  ]
+}
