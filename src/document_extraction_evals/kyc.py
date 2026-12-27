@@ -90,12 +90,12 @@ def register_entry(payload):
         recent = payload["filings"]["recent"]
         latest = recent["form"].index("10-K")
         truth = Identity(
-            legal_name=payload["name"],
-            incorporated_in=payload["stateOfIncorporation"],
-            tax_id=payload["ein"],
-            street=address["street1"],
-            postcode=address["zipCode"],
-            phone=payload["phone"],
+            legal_name=payload["name"] or "",
+            incorporated_in=payload["stateOfIncorporation"] or "",
+            tax_id=payload["ein"] or "",
+            street=address["street1"] or "",
+            postcode=address["zipCode"] or "",
+            phone=payload["phone"] or "",
         )
         folder = recent["accessionNumber"][latest].replace("-", "")
         document = recent["primaryDocument"][latest]
@@ -158,7 +158,7 @@ def visible_lines(html, limit=400):
 
 
 NAME_LABEL = re.compile(r"exact\s+name\s+of\s+(the\s+)?registrant", re.I)
-STATE_LABEL = re.compile(r"state\s+(or|of)\b.*(jurisdiction|incorporat|organi[sz]ation)|jurisdiction\s+of", re.I)
+FILE_NUMBER = re.compile(r"commission\s+file\s+n", re.I)
 ADDRESS_LABEL = re.compile(r"address(es)?\s+of\s+(the\s+)?(registrant.s\s+)?principal", re.I)
 PHONE_LABEL = re.compile(r"telephone\s+number", re.I)
 COVER_END = re.compile(r"securities\s+registered\s+pursuant", re.I)
@@ -175,13 +175,20 @@ def _find(pattern, lines, start=0):
 def read_cover(lines):
     """Pull the identity details out of a cover page, where each value sits just above its label."""
     name_at = _find(NAME_LABEL, lines)
-    if name_at is None:
-        return Identity()
+    if name_at is None:  # some covers print the name without a label, straight after the file number
+        file_number_at = _find(FILE_NUMBER, lines)
+        if file_number_at is None:
+            return Identity()
+        after = range(file_number_at + 1, min(file_number_at + 6, len(lines)))
+        name_at = next((i + 1 for i in after if re.search(r"[A-Za-z]{3}", lines[i])), len(lines))
+        if name_at >= len(lines):
+            return Identity()
     end = _find(COVER_END, lines, name_at) or min(len(lines), name_at + 60)
     cover = lines[name_at:end]
     text = "\n".join(cover)
 
-    before_label = NAME_LABEL.split(lines[name_at])[0].strip(" (")
+    labelled = NAME_LABEL.search(lines[name_at])
+    before_label = lines[name_at][: labelled.start()].strip(" (") if labelled else ""
     name = before_label or next((x for x in reversed(lines[:name_at]) if re.search(r"[A-Za-z]{2}", x)), "")
 
     state = ""
@@ -199,7 +206,7 @@ def read_cover(lines):
     phones = [p for p in phones if not EIN.search(p)]
 
     label_at = _find(ADDRESS_LABEL, cover)
-    window = cover[1 : (label_at if label_at is not None else len(cover)) + 6]
+    window = cover[1 if labelled else 0 : (label_at if label_at is not None else len(cover)) + 6]
     street = next((x for x in window if STREET.match(x) and not PHONE.search(x) and not EIN.search(x)), "")
     zips = [z for z in ZIP.findall("\n".join(x for x in window if not EIN.search(x) and x != street))]
     if not zips and street:
@@ -235,6 +242,7 @@ def normalise(field, value):
     if field == "incorporated_in":
         return STATE_NAMES.get(value, value)
     value = re.sub(r"/[A-Z]{2,3}/?", " ", value)  # the register adds suffixes such as /DE/
+    value = re.sub(r"(?<=\w\w)\.(?=\w\w)", " ", value)  # example.com and EXAMPLE COM are the same name
     value = re.sub(r"[.'\u2019]", "", value).replace("&", " AND ")
     words = re.findall(r"[A-Z0-9]+", value)
     if field == "street":
@@ -244,12 +252,14 @@ def normalise(field, value):
 
 
 def compare(document, register):
-    """Each field is match, mismatch or missing (not found in the document)."""
+    """Each field is match, mismatch, missing (not in the document) or unverified (not in the register)."""
     result = {}
     for field in FIELDS:
         found, truth = (normalise(field, getattr(x, field)) for x in (document, register))
         if not found:
             result[field] = "missing"
+        elif not truth:
+            result[field] = "unverified"
         elif found == truth or (field == "street" and truth and (found.startswith(truth) or truth.startswith(found))):
             result[field] = "match"
         else:

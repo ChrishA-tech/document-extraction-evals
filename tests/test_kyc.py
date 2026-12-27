@@ -56,6 +56,18 @@ class CoverPage(unittest.TestCase):
             got, kyc.Identity("Example Widgets, Inc.", "DE", "123456789", "One Sample Way", "45501", "(937) 555-0100")
         )
 
+    def test_name_printed_without_a_label_is_still_read(self):
+        lines = ["FORM 10-K", "Commission File Number 0-1", "EXAMPLE CORPORATION", "OHIO", "12-3456789",
+                 "(STATE OF INCORPORATION)", "(I.R.S. ID)", "ONE EXAMPLE WAY, SPRINGFIELD, OHIO 45501",
+                 "(937) 555-0100", "Securities registered pursuant to Section 12(b)"]  # fmt: skip
+        got = kyc.read_cover(lines)
+        self.assertEqual((got.legal_name, got.incorporated_in, got.tax_id), ("EXAMPLE CORPORATION", "OH", "123456789"))
+        self.assertEqual((got.street, got.postcode), ("ONE EXAMPLE WAY, SPRINGFIELD, OHIO 45501", "45501"))
+
+    def test_a_dot_inside_a_name_is_a_space(self):
+        self.assertEqual(kyc.normalise("legal_name", "Shop.com, Inc."), kyc.normalise("legal_name", "SHOP COM INC"))
+        self.assertEqual(kyc.normalise("legal_name", "A.B. Tools Co"), "AB TOOLS COMPANY")
+
     def test_page_without_the_label_gives_nothing(self):
         self.assertEqual(kyc.read_cover(["Quarterly newsletter"]), kyc.Identity())
 
@@ -72,6 +84,13 @@ class Decisions(unittest.TestCase):
         for field in kyc.CRITICAL:
             forged = kyc.altered(self.document, field)
             self.assertNotEqual(kyc.decide(kyc.compare(forged, self.register)), "accept", field)
+
+    def test_a_gap_in_the_register_is_not_treated_as_a_match(self):
+        payload = {**record(1), "phone": None, "ein": None}
+        register, _, _ = kyc.register_entry(payload)
+        checks = kyc.compare(self.document, register)
+        self.assertEqual((checks["phone"], checks["tax_id"]), ("unverified", "unverified"))
+        self.assertEqual(kyc.decide(checks), "review")
 
     def test_a_missing_tax_number_goes_to_a_person(self):
         blank = kyc.Identity(**{**self.document.__dict__, "tax_id": ""})
