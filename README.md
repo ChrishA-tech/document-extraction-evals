@@ -135,9 +135,11 @@ fixes.
 - The corpus is recent arXiv documents in the queried topics. Scores
   describe this corpus and will move as new documents are submitted.
 
-## Company identity checks (KYC)
+## Company identity checks (KYB)
 
-**Question:** can a document check accept genuine companies automatically without ever accepting a forgery?
+**Question:** can a know-your-business (KYB) check accept genuine company documents automatically without accepting a mismatched or altered one?
+
+**What this is not:** no real forged documents and no personal identity (KYC) documents were used. The genuine documents are real SEC filings; the 434 attacks are synthetic: 380 pair a real filing with the wrong company and 54 change one field.
 
 For each company, `kyc.py` downloads the latest annual report from SEC EDGAR, reads the identity details printed on its cover, and compares them with the SEC's own company record. It then attacks itself with documents from the wrong company and with one detail changed. Machine-readable tags in the filing are ignored, because reading them would give away the answers.
 
@@ -145,14 +147,14 @@ The rules were written on 10 development companies. These are the results on **2
 
 **Genuine documents:** 14 accepted, 6 sent to a person, 0 rejected.
 
-| Forged document | Tried | Accepted | Sent to a person | Rejected |
+| Synthetic attack | Tried | Accepted | Sent to a person | Rejected |
 |---|---:|---:|---:|---:|
 | Wrong company | 380 | **0** | 14 | 366 |
 | Altered legal name | 19 | **0** | 19 | 0 |
 | Altered state of incorporation | 16 | **0** | 16 | 0 |
 | Altered tax number | 19 | **0** | 0 | 19 |
 
-**0 of 434 forgeries were accepted.** With 0 of 380 wrong-company pairs drawn from only 20 companies, this is encouraging rather than proof of a zero error rate.
+**0 of 434 synthetic attacks were accepted.** With 0 of 380 wrong-company pairs drawn from only 20 companies, this is encouraging rather than proof of a zero error rate.
 
 | Detail | Matches the register |
 |---|---:|
@@ -172,14 +174,14 @@ Sending these to a person is the intended behaviour. The misses were left unfixe
 ### Limits
 - It covers company checks on US annual reports. It does not process passports, faces or other personal identity documents, which should not be collected for a public project.
 - The covers are digital text, so there is no scanning, photo or image-tampering problem here.
-- The forgeries are simple and automatic. A careful forger who copies the register exactly would pass, so this is one check among several, not a decision on its own.
+- The attacks are simple and generated automatically. A careful forger who copies the register exactly would pass, so this is one check among several, not a decision on its own.
 
 ```bash
 pip install .
 python -m document_extraction_evals.kyc --split test --out outputs
 ```
 
-CI repeats both splits on live filings and fails if any forgery is accepted. This run is saved in [`outputs/kyc-test.json`](outputs/kyc-test.json).
+CI repeats both splits on live filings and fails if any attack is accepted. This run is saved in [`outputs/kyc-test.json`](outputs/kyc-test.json).
 
 ## Run it
 
