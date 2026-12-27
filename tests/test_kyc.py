@@ -30,7 +30,7 @@ REGISTER = {
 
 
 def page(cik):
-    return COVER.format(**dict(zip(("name", "state", "ein", "street", "zip", "phone"), FIRMS[cik])))
+    return COVER.format(**dict(zip(("name", "state", "ein", "street", "zip", "phone"), FIRMS[cik], strict=True)))
 
 
 def record(cik):
