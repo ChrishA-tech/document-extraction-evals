@@ -1,0 +1,402 @@
+{
+  "split": "test",
+  "retrieved_at": "2026-12-27T16:27:53Z",
+  "companies": 20,
+  "failures": [],
+  "field_match_rate": {
+    "legal_name": 0.95,
+    "incorporated_in": 0.8,
+    "tax_id": 0.95,
+    "street": 0.9,
+    "postcode": 0.9,
+    "phone": 0.9
+  },
+  "genuine_documents": {
+    "accept": 14,
+    "review": 6,
+    "reject": 0
+  },
+  "forged_documents": {
+    "wrong company": {
+      "attempts": 380,
+      "accepted": 0,
+      "review": 14,
+      "rejected": 366
+    },
+    "altered legal_name": {
+      "attempts": 19,
+      "accepted": 0,
+      "review": 19,
+      "rejected": 0
+    },
+    "altered incorporated_in": {
+      "attempts": 16,
+      "accepted": 0,
+      "review": 16,
+      "rejected": 0
+    },
+    "altered tax_id": {
+      "attempts": 19,
+      "accepted": 0,
+      "review": 0,
+      "rejected": 19
+    }
+  },
+  "details": [
+    {
+      "cik": 1045810,
+      "document": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "filed": "2026-02-25",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 34088,
+      "document": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
+      "filed": "2026-02-18",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 93410,
+      "document": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+      "filed": "2026-02-24",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 80424,
+      "document": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
+      "filed": "2026-08-04",
+      "decision": "review",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "missing",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {
+        "incorporated_in": {
+          "document": "",
+          "register": "OH"
+        }
+      }
+    },
+    {
+      "cik": 12927,
+      "document": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+      "filed": "2026-01-30",
+      "decision": "review",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "unverified",
+        "street": "match",
+        "postcode": "unverified",
+        "phone": "mismatch"
+      },
+      "differences": {
+        "tax_id": {
+          "document": "910425694",
+          "register": ""
+        },
+        "postcode": {
+          "document": "22202",
+          "register": ""
+        },
+        "phone": {
+          "document": "(703)-465-3500",
+          "register": "7034146338"
+        }
+      }
+    },
+    {
+      "cik": 18230,
+      "document": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
+      "filed": "2026-02-13",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 37996,
+      "document": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+      "filed": "2026-02-11",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 1467858,
+      "document": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+      "filed": "2026-01-27",
+      "decision": "review",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "unverified",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {
+        "incorporated_in": {
+          "document": "DE",
+          "register": ""
+        }
+      }
+    },
+    {
+      "cik": 1744489,
+      "document": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm",
+      "filed": "2026-11-17",
+      "decision": "review",
+      "checks": {
+        "legal_name": "mismatch",
+        "incorporated_in": "missing",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {
+        "legal_name": {
+          "document": "Delaware",
+          "register": "Walt Disney Co"
+        },
+        "incorporated_in": {
+          "document": "",
+          "register": "DE"
+        }
+      }
+    },
+    {
+      "cik": 909832,
+      "document": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+      "filed": "2026-10-07",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 354950,
+      "document": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
+      "filed": "2026-03-18",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 63908,
+      "document": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+      "filed": "2026-02-24",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 829224,
+      "document": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+      "filed": "2026-11-12",
+      "decision": "review",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "mismatch",
+        "postcode": "mismatch",
+        "phone": "match"
+      },
+      "differences": {
+        "street": {
+          "document": "2401 Utah Avenue South, Seattle, Washington 98134",
+          "register": "P O BOX 34067"
+        },
+        "postcode": {
+          "document": "98134",
+          "register": "98124-1067"
+        }
+      }
+    },
+    {
+      "cik": 886982,
+      "document": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000091/gs-20251231.htm",
+      "filed": "2026-02-25",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 1403161,
+      "document": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+      "filed": "2026-11-05",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 1326801,
+      "document": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "filed": "2026-01-29",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 1652044,
+      "document": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "filed": "2026-02-05",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 200406,
+      "document": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+      "filed": "2026-02-11",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "mismatch"
+      },
+      "differences": {
+        "phone": {
+          "document": "(732) 524-0400",
+          "register": "732-524-2455"
+        }
+      }
+    },
+    {
+      "cik": 310158,
+      "document": "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm",
+      "filed": "2026-02-24",
+      "decision": "accept",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "match",
+        "tax_id": "match",
+        "street": "match",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {}
+    },
+    {
+      "cik": 66740,
+      "document": "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/mmm-20251231.htm",
+      "filed": "2026-02-03",
+      "decision": "review",
+      "checks": {
+        "legal_name": "match",
+        "incorporated_in": "missing",
+        "tax_id": "match",
+        "street": "missing",
+        "postcode": "match",
+        "phone": "match"
+      },
+      "differences": {
+        "incorporated_in": {
+          "document": "",
+          "register": "DE"
+        },
+        "street": {
+          "document": "",
+          "register": "3M CENTER"
+        }
+      }
+    }
+  ]
+}

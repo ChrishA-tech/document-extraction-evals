@@ -135,6 +135,52 @@ fixes.
 - The corpus is recent arXiv documents in the queried topics. Scores
   describe this corpus and will move as new documents are submitted.
 
+## Company identity checks (KYC)
+
+**Question:** can a document check accept genuine companies automatically without ever accepting a forgery?
+
+For each company, `kyc.py` downloads the latest annual report from SEC EDGAR, reads the identity details printed on its cover, and compares them with the SEC's own company record. It then attacks itself with documents from the wrong company and with one detail changed. Machine-readable tags in the filing are ignored, because reading them would give away the answers.
+
+The rules were written on 10 development companies. These are the results on **20 other companies**, live on 2026-12-27:
+
+**Genuine documents:** 14 accepted, 6 sent to a person, 0 rejected.
+
+| Forged document | Tried | Accepted | Sent to a person | Rejected |
+|---|---:|---:|---:|---:|
+| Wrong company | 380 | **0** | 14 | 366 |
+| Altered legal name | 19 | **0** | 19 | 0 |
+| Altered state of incorporation | 16 | **0** | 16 | 0 |
+| Altered tax number | 19 | **0** | 0 | 19 |
+
+**0 of 434 forgeries were accepted.** With 0 of 380 wrong-company pairs drawn from only 20 companies, this is encouraging rather than proof of a zero error rate.
+
+| Detail | Matches the register |
+|---|---:|
+| Legal name | 95% |
+| State of incorporation | 80% |
+| Tax number | 95% |
+| Street | 90% |
+| Postcode | 90% |
+| Phone | 90% |
+
+### Why 6 genuine documents needed a person
+- **Three were extraction misses.** Procter & Gamble and 3M: the state was not found. Disney: the state was read as the company name.
+- **Three were gaps or differences in the register.** Boeing has no tax number or postcode there, General Motors has no state, and Starbucks lists a PO box.
+
+Sending these to a person is the intended behaviour. The misses were left unfixed, because tuning on test companies would make the result meaningless.
+
+### Limits
+- It covers company checks on US annual reports. It does not process passports, faces or other personal identity documents, which should not be collected for a public project.
+- The covers are digital text, so there is no scanning, photo or image-tampering problem here.
+- The forgeries are simple and automatic. A careful forger who copies the register exactly would pass, so this is one check among several, not a decision on its own.
+
+```bash
+pip install .
+python -m document_extraction_evals.kyc --split test --out outputs
+```
+
+CI repeats both splits on live filings and fails if any forgery is accepted. This run is saved in [`outputs/kyc-test.json`](outputs/kyc-test.json).
+
 ## Run it
 
 Requires Python 3.12 or later and pypdf, the only dependency.
