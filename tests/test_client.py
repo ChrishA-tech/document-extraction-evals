@@ -4,6 +4,8 @@ import io
 import unittest
 import urllib.error
 
+from fixtures import ATOM_FIXTURE
+
 from document_extraction_evals.client import (
     build_query_url,
     fetch_bytes,
@@ -16,7 +18,6 @@ from document_extraction_evals.errors import (
     SourceDataError,
     SourceError,
 )
-from fixtures import ATOM_FIXTURE
 
 
 class FakeResponse(io.BytesIO):

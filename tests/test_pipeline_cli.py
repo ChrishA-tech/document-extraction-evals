@@ -5,11 +5,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from fixtures import ATOM_FIXTURE, minimal_pdf
+from test_client import FakeResponse
+
 from document_extraction_evals.cli import main
 from document_extraction_evals.errors import DocumentExtractionError
 from document_extraction_evals.pipeline import render_markdown, run, write_report
-from fixtures import ATOM_FIXTURE, minimal_pdf
-from test_client import FakeResponse
 
 PDF_FIXTURE = minimal_pdf(
     [

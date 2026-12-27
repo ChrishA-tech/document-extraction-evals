@@ -2,6 +2,8 @@
 
 import unittest
 
+from fixtures import minimal_pdf
+
 from document_extraction_evals.errors import PdfError
 from document_extraction_evals.extract import (
     extract_abstract,
@@ -11,7 +13,6 @@ from document_extraction_evals.extract import (
     extract_title,
 )
 from document_extraction_evals.models import Fragment
-from fixtures import minimal_pdf
 
 
 def frag(text, size, y, x=72):

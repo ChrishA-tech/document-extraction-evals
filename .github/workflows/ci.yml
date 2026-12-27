@@ -4,15 +4,40 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install "pypdf>=4.0"
+        run: pip install "pypdf>=4.0" ruff
+      - name: Lint
+        run: ruff check .
       - name: Run tests with line coverage
         run: python scripts/run_coverage.py --fail-under 85
+
+  company-checks:
+    name: Company identity checks on live filings
+    runs-on: ubuntu-latest
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        split: [dev, test]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: python -m document_extraction_evals.kyc --split ${{ matrix.split }} --out outputs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kyc-${{ matrix.split }}
+          path: outputs/kyc-${{ matrix.split }}.json
