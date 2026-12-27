@@ -208,7 +208,7 @@ pip install "pypdf>=4.0"
 python scripts/run_coverage.py --fail-under 85
 ```
 
-41 tests, 92.9 percent line coverage, measured with a standard
+53 tests, 92.4 percent line coverage, measured with a standard
 library tracer so there is no test-only dependency. Tests use tiny
 labelled fixtures and fake openers only; they never touch the network
 and no reported metric comes from them. Continuous integration runs
