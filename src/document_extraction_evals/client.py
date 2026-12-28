@@ -59,6 +59,8 @@ def _text(entry, path):
 
 def parse_atom(payload):
     """Parse an arXiv Atom feed into SourceRecord objects."""
+    if (b"<!DOCTYPE" if isinstance(payload, bytes) else "<!DOCTYPE") in payload:
+        raise SourceDataError("the feed contains a DOCTYPE, which can hide an entity attack")
     try:
         root = ET.fromstring(payload)
     except ET.ParseError as exc:
